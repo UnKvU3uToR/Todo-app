@@ -1,0 +1,179 @@
+/* ==================== СПИСОК ЗАДАЧ ==================== */
+
+.tasks-section {
+    padding: 20px;
+}
+
+.tasks-section h2 {
+    margin-bottom: 15px;
+    color: var(--text-primary);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+}
+
+.task-list {
+    list-style: none;
+}
+
+/* --- Карточка задачи --- */
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-left: 4px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    gap: 15px; 
+    animation: slideIn 0.3s ease;
+    transition: var(--transition);
+    flex-wrap: wrap;
+    background-color: var(--surface); 
+}
+
+.task-item:last-child {
+    border-bottom: none;
+}
+
+.task-item:hover {
+    background-color: rgba(52, 152, 219, 0.03);
+}
+
+/* Цветные полоски слева */
+.task-item.priority-high { border-left-color: var(--priority-high); }
+.task-item.priority-medium { border-left-color: var(--priority-medium); }
+.task-item.priority-normal { border-left-color: var(--priority-normal); }
+.task-item.priority-low { border-left-color: var(--priority-low); }
+
+/* Выполненная задача */
+.task-item.completed {
+    opacity: 0.7;
+}
+.task-item.completed .task-text {
+    color: var(--text-secondary);
+    text-decoration: line-through;
+}
+
+/* Чекбокс */
+.task-checkbox {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+/* Информация о задаче */
+.task-info {
+    flex: 1;
+    min-width: 200px;
+}
+
+.task-text {
+    font-size: 1.1rem;
+    word-break: break-word;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.task-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    align-items: center;
+}
+
+/* Категория и Приоритет) */
+.task-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.3px;
+}
+
+/* Стиль для Категории  */
+.task-badge:not([class*="priority-"]) {
+    background-color: rgba(52, 152, 219, 0.1);
+    color: #3498db;
+}
+
+/*  ЦВЕТНЫЕ ПРИОРИТЕТЫ */
+
+/* Общий стиль для приоритетов: темный фон + цветная точка */
+.task-badge.priority-high,
+.task-badge.priority-medium,
+.task-badge.priority-normal,
+.task-badge.priority-low {
+    padding-left: 10px; 
+}
+
+/* Точка перед текстом */
+.task-badge[class*="priority-"]::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+/* Высокий (Красный) */
+.task-badge.priority-high {
+    background-color: rgba(231, 76, 60, 0.15); /* Темно-красный фон */
+    color: #e74c3c;
+    border: 1px solid rgba(231, 76, 60, 0.2);
+}
+.task-badge.priority-high::before { background-color: #e74c3c; }
+
+/* Средний (Желтый) */
+.task-badge.priority-medium {
+    background-color: rgba(241, 196, 15, 0.15); /* Темно-желтый фон */
+    color: #f1c40f;
+    border: 1px solid rgba(241, 196, 15, 0.2);
+}
+.task-badge.priority-medium::before { background-color: #f1c40f; }
+
+/* Обычный (Синий) */
+.task-badge.priority-normal {
+    background-color: rgba(52, 152, 219, 0.15);
+    color: #1ac415;
+    border: 1px solid rgba(52, 152, 219, 0.2);
+}
+.task-badge.priority-normal::before { background-color: #3498db; }
+
+/* Низкий (Серый) */
+.task-badge.priority-low {
+    background-color: rgba(149, 165, 166, 0.15);
+    color: #95a5a6;
+    border: 1px solid rgba(149, 165, 166, 0.2);
+}
+.task-badge.priority-low::before { background-color: #95a5a6; }
+
+/* Дата */
+.task-deadline {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.task-deadline.overdue {
+    color: var(--danger-color);
+    font-weight: bold;
+}
+
+/* Пустое состояние */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-secondary);
+}
+.empty-state.hidden { display: none; }
+
+/* Анимация появления */
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
