@@ -5,10 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Azure Bay — отель у моря</title>
 <meta name="description" content="Azure Bay — бутик-отель на первой линии моря. Номера с видом на океан, спа, частный пляж и авторская кухня.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="theme-color" content="#04283c">
+<link rel="preload" href="fonts/playfair-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <!-- ================= HEADER ================= -->
 <header class="header" id="header">
@@ -42,11 +46,12 @@
     <div class="hero__sea"></div>
     <div class="hero__wave hero__wave--1"></div>
     <div class="hero__wave hero__wave--2"></div>
+    <div class="hero__scrim"></div>
   </div>
 
   <div class="container hero__content">
     <p class="hero__eyebrow">★★★★★ · Первая линия моря</p>
-    <h1 class="hero__title">Отель, где утро<br>начинается с&nbsp;океана</h1>
+    <h1 class="hero__title">Отель, где утро<br>начинается с&nbsp;<em>океана</em></h1>
     <p class="hero__text">
       38 номеров с панорамным видом, частный пляж, спа на скалах
       и завтраки до полудня. 120 метров до воды.
@@ -57,9 +62,9 @@
     </div>
 
     <ul class="hero__stats">
-      <li><b>9.6</b><span>рейтинг гостей</span></li>
-      <li><b>120 м</b><span>до пляжа</span></li>
-      <li><b>38</b><span>номеров</span></li>
+      <li><b data-count="9.6">9.6</b><span>рейтинг гостей</span></li>
+      <li><b data-count="120" data-suffix="&nbsp;м">120 м</b><span>до пляжа</span></li>
+      <li><b data-count="38">38</b><span>номеров</span></li>
       <li><b>24/7</b><span>ресепшн</span></li>
     </ul>
   </div>
@@ -189,6 +194,7 @@
       <figure class="g g--3 reveal"><figcaption>Терраса ресторана</figcaption></figure>
       <figure class="g g--4 reveal"><figcaption>Panorama Suite</figcaption></figure>
       <figure class="g g--5 reveal"><figcaption>Спа и хаммам</figcaption></figure>
+      <figure class="g g--6 reveal"><figcaption>Пирс и лодки на закате</figcaption></figure>
     </div>
   </div>
 </section>
