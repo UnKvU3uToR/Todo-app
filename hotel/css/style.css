@@ -1817,3 +1817,233 @@ p {
   outline-offset: 3px;
   border-radius: 4px;
 }
+
+/* ============================================================
+   ДЕМО-СЛОЙ — обращён к владельцу отеля, а не к гостю.
+   Живёт отдельно от стилей самого лендинга: удалив этот блок
+   и разметку .demobar/.modal, получаем чистый сайт отеля.
+   ============================================================ */
+
+/* второстепенная кнопка — контур вместо заливки */
+.btn--outline {
+  background: transparent;
+  color: var(--sea-700);
+  border: 1.5px solid rgba(14, 124, 155, 0.45);
+  box-shadow: none;
+}
+.btn--outline:hover {
+  background: rgba(14, 124, 155, 0.07);
+  border-color: var(--sea-500);
+  box-shadow: 0 10px 22px -10px rgba(10, 83, 114, 0.45);
+}
+.btn--outline:active {
+  box-shadow: 0 2px 5px rgba(6, 56, 79, 0.18) inset;
+}
+.form__wa {
+  margin-top: 10px;
+}
+
+/* ---------- нижняя демо-панель ---------- */
+.demobar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  background: rgba(4, 40, 60, 0.94);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  padding: 12px 0;
+  transform: translateY(105%);
+  transition: transform 0.55s var(--ease-spring);
+}
+.demobar.is-shown {
+  transform: none;
+}
+.demobar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.demobar__text {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+.demobar__text b {
+  font-weight: 600;
+}
+.demobar__text span {
+  color: rgba(255, 255, 255, 0.7);
+}
+.demobar__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.demobar__close {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 0.9rem;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background var(--t-fast) var(--ease-out),
+    transform var(--t-fast) var(--ease-out);
+}
+.demobar__close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.demobar__close:active {
+  transform: scale(0.9);
+}
+
+/* панель и плавающая кнопка «Забронировать» делят низ экрана */
+body.has-demobar .fab {
+  display: none;
+}
+
+/* ---------- модальное окно с оффером ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+/* display:grid перебивает браузерный [hidden]{display:none} — без этого
+   закрытое окно осталось бы невидимым слоем поверх всей страницы
+   и перехватывало бы клики */
+.modal[hidden],
+.demobar[hidden] {
+  display: none;
+}
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 26, 42, 0.62);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity var(--t-med) var(--ease-out);
+}
+.modal.is-open .modal__backdrop {
+  opacity: 1;
+}
+.modal__box {
+  position: relative;
+  width: min(660px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--white);
+  border-radius: 26px;
+  padding: 40px;
+  box-shadow: 0 40px 90px rgba(4, 40, 60, 0.45);
+  opacity: 0;
+  transform: translateY(24px) scale(0.97);
+  transition:
+    opacity var(--t-med) var(--ease-out),
+    transform 0.45s var(--ease-spring);
+}
+.modal.is-open .modal__box {
+  opacity: 1;
+  transform: none;
+}
+.modal__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: rgba(6, 56, 79, 0.07);
+  color: var(--muted);
+  font-size: 0.95rem;
+  transition:
+    background var(--t-fast) var(--ease-out),
+    transform var(--t-fast) var(--ease-out);
+}
+.modal__close:hover {
+  background: rgba(6, 56, 79, 0.13);
+}
+.modal__close:active {
+  transform: scale(0.9);
+}
+.modal__lead {
+  font-size: 1.02rem;
+  color: var(--muted);
+}
+.modal__lead b {
+  color: var(--ink);
+}
+.modal__list {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+}
+.modal__list li {
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+.modal__list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--sea-100);
+  color: var(--sea-700);
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.modal__list li b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.modal__cta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 28px;
+}
+.modal__note {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .demobar__text span {
+    display: none;
+  }
+  .demobar__text {
+    font-size: 0.86rem;
+  }
+  .modal {
+    padding: 14px;
+  }
+  .modal__box {
+    padding: 30px 22px;
+  }
+  .modal__cta {
+    grid-template-columns: 1fr;
+  }
+}

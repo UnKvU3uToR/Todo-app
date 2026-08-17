@@ -9,6 +9,33 @@
       content="Azure Bay — бутик-отель на первой линии моря. Номера с видом на океан, спа, частный пляж и авторская кухня."
     />
     <meta name="theme-color" content="#04283c" />
+    <link rel="canonical" href="https://azurebay.example/" />
+
+    <!-- превью ссылки в мессенджерах и соцсетях -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Azure Bay Hotel &amp; Spa" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:url" content="https://azurebay.example/" />
+    <meta
+      property="og:title"
+      content="Azure Bay — бутик-отель на первой линии моря"
+    />
+    <meta
+      property="og:description"
+      content="38 номеров с видом на океан, частный пляж, спа на скалах. Бронирование напрямую — без комиссии агрегаторов."
+    />
+    <meta property="og:image" content="https://azurebay.example/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Вид на море с террасы отеля Azure Bay"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
     <link
       rel="preload"
       href="fonts/playfair-cyrillic.woff2"
@@ -24,6 +51,46 @@
       crossorigin
     />
     <link rel="stylesheet" href="css/style.css" />
+
+    <!-- разметка для Google и Яндекса: карточка отеля с рейтингом и ценой -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Hotel",
+        "name": "Azure Bay Hotel & Spa",
+        "description": "Бутик-отель на первой линии моря: 38 номеров с видом на океан, частный пляж, спа и авторская кухня.",
+        "url": "https://azurebay.example/",
+        "image": "https://azurebay.example/og-cover.jpg",
+        "telephone": "+7 800 555-35-35",
+        "email": "stay@azurebay.example",
+        "priceRange": "7900–21000 RUB",
+        "starRating": { "@type": "Rating", "ratingValue": "5" },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Приморская наб., 12",
+          "addressLocality": "бухта Азур",
+          "addressCountry": "RU"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "9.6",
+          "bestRating": "10",
+          "reviewCount": "247"
+        },
+        "amenityFeature": [
+          { "@type": "LocationFeatureSpecification", "name": "Частный пляж" },
+          { "@type": "LocationFeatureSpecification", "name": "Спа и хаммам" },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Бесплатный Wi-Fi"
+          },
+          { "@type": "LocationFeatureSpecification", "name": "Парковка" },
+          { "@type": "LocationFeatureSpecification", "name": "Трансфер" }
+        ],
+        "checkinTime": "14:00",
+        "checkoutTime": "12:00"
+      }
+    </script>
   </head>
   <body>
     <div class="progress" id="progress" aria-hidden="true"></div>
@@ -428,6 +495,13 @@
           <button type="submit" class="btn btn--lg btn--full">
             Отправить заявку
           </button>
+          <button
+            type="button"
+            class="btn btn--lg btn--full btn--outline form__wa"
+            id="waSend"
+          >
+            Или отправить в WhatsApp
+          </button>
           <p class="form__note">
             Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.
           </p>
@@ -483,6 +557,98 @@
     </footer>
 
     <a href="#booking" class="fab" aria-label="Забронировать">Забронировать</a>
+
+    <!-- ============ ДЕМО-СЛОЙ ============
+         Всё ниже адресовано не гостю, а владельцу отеля, который смотрит
+         демо. Отключается удалением этого блока и <script> ничего не сломает. -->
+    <aside class="demobar" id="demobar" hidden>
+      <div class="container demobar__inner">
+        <p class="demobar__text">
+          <b>Это демо-сайт отеля.</b>
+          <span>Такой же — для вашего, с бронированием напрямую.</span>
+        </p>
+        <div class="demobar__actions">
+          <button type="button" class="btn btn--sm" id="offerOpen">
+            Хочу такой же
+          </button>
+          <button
+            type="button"
+            class="demobar__close"
+            id="demobarClose"
+            aria-label="Скрыть"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div
+      class="modal"
+      id="offerModal"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="offerTitle"
+    >
+      <div class="modal__backdrop" data-close></div>
+      <div class="modal__box">
+        <button
+          type="button"
+          class="modal__close"
+          data-close
+          aria-label="Закрыть"
+        >
+          ✕
+        </button>
+
+        <p class="eyebrow">Владельцам отелей</p>
+        <h2 id="offerTitle">Сайт, который возвращает комиссию агрегаторов</h2>
+
+        <p class="modal__lead">
+          Агрегаторы берут <b>15–25%</b> с каждой брони. При обороте 500 000 ₽ в
+          месяц это 75–125 тысяч, которые уходят не вам. Свой сайт с прямым
+          бронированием окупается с первых броней.
+        </p>
+
+        <ul class="modal__list">
+          <li>
+            <b>Заявки в WhatsApp или Telegram</b> — сразу вам, без CRM и админок
+          </li>
+          <li>
+            <b>Работает на телефоне</b> — оттуда приходит больше половины гостей
+          </li>
+          <li>
+            <b>Карточка в Google и Яндексе</b> — с рейтингом, ценой и фото
+          </li>
+          <li><b>Ваши фото и тексты</b> — соберём с вас, оформим сами</li>
+          <li>
+            <b>Свой домен и почта</b> — сайт принадлежит вам, не конструктору
+          </li>
+        </ul>
+
+        <!-- TODO: подставьте свои контакты (см. README) -->
+        <div class="modal__cta">
+          <a
+            href="https://t.me/your_username"
+            class="btn btn--lg"
+            data-offer-tg
+          >
+            Написать в Telegram
+          </a>
+          <a
+            href="https://wa.me/70000000000"
+            class="btn btn--lg btn--outline"
+            data-offer-wa
+          >
+            Написать в WhatsApp
+          </a>
+        </div>
+        <p class="modal__note">
+          Посмотрим ваш случай и назовём срок и цену — без обязательств.
+        </p>
+      </div>
+    </div>
 
     <script src="js/main.js"></script>
   </body>

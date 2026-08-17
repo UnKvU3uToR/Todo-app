@@ -358,4 +358,109 @@
   form.addEventListener("input", function (e) {
     e.target.classList.remove("is-error");
   });
+
+  /* ============ 8. Заявка в WhatsApp без бэкенда ============
+     Небольшому отелю этого достаточно: заявка уходит прямо в мессенджер
+     владельца готовым текстом. Номер задаётся один раз в WA_NUMBER. */
+  var WA_NUMBER = "70000000000"; /* TODO: номер отеля, только цифры */
+  var waBtn = document.getElementById("waSend");
+
+  if (waBtn) {
+    waBtn.addEventListener("click", function () {
+      var d = new FormData(form);
+      var lines = [
+        "Здравствуйте! Хочу забронировать номер в Azure Bay.",
+        "",
+        "Имя: " + (d.get("name") || "—"),
+        "Телефон: " + (d.get("phone") || "—"),
+        "Заезд: " + (d.get("checkin") || "—"),
+        "Выезд: " + (d.get("checkout") || "—"),
+        "Номер: " + (d.get("room") || "—"),
+        "Гостей: " + (d.get("guests") || "—"),
+      ];
+      if ((d.get("comment") || "").trim()) {
+        lines.push("Пожелания: " + d.get("comment").trim());
+      }
+      haptic(10);
+      window.open(
+        "https://wa.me/" +
+          WA_NUMBER +
+          "?text=" +
+          encodeURIComponent(lines.join("\n")),
+        "_blank",
+        "noopener",
+      );
+    });
+  }
+
+  /* ============ 9. Демо-слой для владельцев отелей ============
+     Панель внизу и окно с оффером. Если разметки нет — блок молча
+     пропускается, сам лендинг от этого не зависит. */
+  var demobar = document.getElementById("demobar");
+  var modal = document.getElementById("offerModal");
+
+  if (demobar && modal) {
+    var DISMISS_KEY = "azurebay:demobar-dismissed";
+    var dismissed = false;
+    try {
+      dismissed = localStorage.getItem(DISMISS_KEY) === "1";
+    } catch (err) {
+      /* приватный режим — просто показываем панель */
+    }
+
+    if (!dismissed) {
+      demobar.hidden = false;
+      document.body.classList.add("has-demobar");
+      /* панель выезжает, когда гость досмотрел первый экран */
+      var showBar = function () {
+        if (window.scrollY > window.innerHeight * 0.6) {
+          demobar.classList.add("is-shown");
+          window.removeEventListener("scroll", showBar);
+        }
+      };
+      window.addEventListener("scroll", showBar, { passive: true });
+      setTimeout(showBar, 6000);
+    }
+
+    document
+      .getElementById("demobarClose")
+      .addEventListener("click", function () {
+        demobar.classList.remove("is-shown");
+        document.body.classList.remove("has-demobar");
+        try {
+          localStorage.setItem(DISMISS_KEY, "1");
+        } catch (err) {
+          /* не смогли запомнить — не страшно */
+        }
+      });
+
+    var lastFocused = null;
+
+    function openModal() {
+      lastFocused = document.activeElement;
+      modal.hidden = false;
+      requestAnimationFrame(function () {
+        modal.classList.add("is-open");
+      });
+      document.body.style.overflow = "hidden";
+      modal.querySelector(".modal__close").focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove("is-open");
+      document.body.style.overflow = "";
+      setTimeout(function () {
+        modal.hidden = true;
+      }, 350);
+      if (lastFocused) lastFocused.focus();
+    }
+
+    document.getElementById("offerOpen").addEventListener("click", openModal);
+    modal.querySelectorAll("[data-close]").forEach(function (el) {
+      el.addEventListener("click", closeModal);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !modal.hidden) closeModal();
+    });
+  }
 })();
