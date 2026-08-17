@@ -1,343 +1,489 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Azure Bay — отель у моря</title>
-<meta name="description" content="Azure Bay — бутик-отель на первой линии моря. Номера с видом на океан, спа, частный пляж и авторская кухня.">
-<meta name="theme-color" content="#04283c">
-<link rel="preload" href="fonts/playfair-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Azure Bay — отель у моря</title>
+    <meta
+      name="description"
+      content="Azure Bay — бутик-отель на первой линии моря. Номера с видом на океан, спа, частный пляж и авторская кухня."
+    />
+    <meta name="theme-color" content="#04283c" />
+    <link
+      rel="preload"
+      href="fonts/playfair-cyrillic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/montserrat-cyrillic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="progress" id="progress" aria-hidden="true"></div>
 
-<div class="progress" id="progress" aria-hidden="true"></div>
+    <!-- ================= HEADER ================= -->
+    <header class="header" id="header">
+      <div class="container header__inner">
+        <a href="#hero" class="logo">
+          <span class="logo__mark">A</span>
+          <span class="logo__text"
+            >Azure&nbsp;Bay<small>hotel &amp; spa</small></span
+          >
+        </a>
 
-<!-- ================= HEADER ================= -->
-<header class="header" id="header">
-  <div class="container header__inner">
-    <a href="#hero" class="logo">
-      <span class="logo__mark">A</span>
-      <span class="logo__text">Azure&nbsp;Bay<small>hotel &amp; spa</small></span>
-    </a>
+        <nav class="nav" id="nav">
+          <a href="#about">Об отеле</a>
+          <a href="#rooms">Номера</a>
+          <a href="#services">Услуги</a>
+          <a href="#gallery">Галерея</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#contacts">Контакты</a>
+          <a href="#booking" class="btn btn--sm nav__cta">Забронировать</a>
+        </nav>
 
-    <nav class="nav" id="nav">
-      <a href="#about">Об отеле</a>
-      <a href="#rooms">Номера</a>
-      <a href="#services">Услуги</a>
-      <a href="#gallery">Галерея</a>
-      <a href="#reviews">Отзывы</a>
-      <a href="#contacts">Контакты</a>
-      <a href="#booking" class="btn btn--sm nav__cta">Забронировать</a>
-    </nav>
+        <button
+          class="burger"
+          id="burger"
+          aria-label="Меню"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
 
-    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__sky"></div>
+        <div class="hero__sun"></div>
+        <div class="hero__sea"></div>
+        <div class="hero__wave hero__wave--1"></div>
+        <div class="hero__wave hero__wave--2"></div>
+        <div class="hero__scrim"></div>
+      </div>
 
-<!-- ================= HERO ================= -->
-<section class="hero" id="hero">
-  <div class="hero__bg" aria-hidden="true">
-    <div class="hero__sky"></div>
-    <div class="hero__sun"></div>
-    <div class="hero__sea"></div>
-    <div class="hero__wave hero__wave--1"></div>
-    <div class="hero__wave hero__wave--2"></div>
-    <div class="hero__scrim"></div>
-  </div>
+      <div class="container hero__content">
+        <p class="hero__eyebrow">★★★★★ · Первая линия моря</p>
+        <h1 class="hero__title">
+          Отель, где утро<br />начинается с&nbsp;<em>океана</em>
+        </h1>
+        <p class="hero__text">
+          38 номеров с панорамным видом, частный пляж, спа на скалах и завтраки
+          до полудня. 120 метров до воды.
+        </p>
+        <div class="hero__actions">
+          <a href="#booking" class="btn btn--lg">Забронировать номер</a>
+          <a href="#rooms" class="btn btn--ghost btn--lg">Смотреть номера</a>
+        </div>
 
-  <div class="container hero__content">
-    <p class="hero__eyebrow">★★★★★ · Первая линия моря</p>
-    <h1 class="hero__title">Отель, где утро<br>начинается с&nbsp;<em>океана</em></h1>
-    <p class="hero__text">
-      38 номеров с панорамным видом, частный пляж, спа на скалах
-      и завтраки до полудня. 120 метров до воды.
-    </p>
-    <div class="hero__actions">
-      <a href="#booking" class="btn btn--lg">Забронировать номер</a>
-      <a href="#rooms" class="btn btn--ghost btn--lg">Смотреть номера</a>
-    </div>
+        <ul class="hero__stats">
+          <li><b data-count="9.6">9.6</b><span>рейтинг гостей</span></li>
+          <li>
+            <b data-count="120" data-suffix="&nbsp;м">120 м</b
+            ><span>до пляжа</span>
+          </li>
+          <li><b data-count="38">38</b><span>номеров</span></li>
+          <li><b>24/7</b><span>ресепшн</span></li>
+        </ul>
+      </div>
 
-    <ul class="hero__stats">
-      <li><b data-count="9.6">9.6</b><span>рейтинг гостей</span></li>
-      <li><b data-count="120" data-suffix="&nbsp;м">120 м</b><span>до пляжа</span></li>
-      <li><b data-count="38">38</b><span>номеров</span></li>
-      <li><b>24/7</b><span>ресепшн</span></li>
-    </ul>
-  </div>
+      <a href="#about" class="hero__scroll" aria-label="Вниз"><span></span></a>
+    </section>
 
-  <a href="#about" class="hero__scroll" aria-label="Вниз"><span></span></a>
-</section>
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Об отеле</p>
+          <h2>Маленький отель с большим морем</h2>
+          <p class="lead">
+            Azure Bay — семейный бутик-отель на скалистом побережье. Мы
+            намеренно не строим корпуса: меньше гостей — больше тишины,
+            свободных шезлонгов и внимания к каждому.
+          </p>
+        </div>
 
-<!-- ================= ABOUT ================= -->
-<section class="section" id="about">
-  <div class="container">
-    <div class="section__head reveal">
-      <p class="eyebrow">Об отеле</p>
-      <h2>Маленький отель с большим морем</h2>
-      <p class="lead">
-        Azure Bay — семейный бутик-отель на скалистом побережье.
-        Мы намеренно не строим корпуса: меньше гостей — больше тишины,
-        свободных шезлонгов и внимания к каждому.
-      </p>
-    </div>
+        <div class="features">
+          <article class="feature reveal">
+            <div class="feature__icon">🌊</div>
+            <h3>Частный пляж</h3>
+            <p>
+              Собственная бухта с пологим входом, шезлонги и полотенца включены
+              в проживание.
+            </p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature__icon">🍽️</div>
+            <h3>Авторская кухня</h3>
+            <p>
+              Средиземноморское меню, рыба с утреннего улова, завтраки на
+              террасе до 12:00.
+            </p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature__icon">💆</div>
+            <h3>Спа на скалах</h3>
+            <p>
+              Хаммам, соляная комната и открытый бассейн с подогревом и видом на
+              закат.
+            </p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature__icon">🅿️</div>
+            <h3>Всё включено в цену</h3>
+            <p>
+              Парковка, Wi-Fi 500 Мбит/с, трансфер от аэропорта и поздний выезд
+              по запросу.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    <div class="features">
-      <article class="feature reveal">
-        <div class="feature__icon">🌊</div>
-        <h3>Частный пляж</h3>
-        <p>Собственная бухта с пологим входом, шезлонги и полотенца включены в проживание.</p>
-      </article>
-      <article class="feature reveal">
-        <div class="feature__icon">🍽️</div>
-        <h3>Авторская кухня</h3>
-        <p>Средиземноморское меню, рыба с утреннего улова, завтраки на террасе до 12:00.</p>
-      </article>
-      <article class="feature reveal">
-        <div class="feature__icon">💆</div>
-        <h3>Спа на скалах</h3>
-        <p>Хаммам, соляная комната и открытый бассейн с подогревом и видом на закат.</p>
-      </article>
-      <article class="feature reveal">
-        <div class="feature__icon">🅿️</div>
-        <h3>Всё включено в цену</h3>
-        <p>Парковка, Wi-Fi 500 Мбит/с, трансфер от аэропорта и поздний выезд по запросу.</p>
-      </article>
-    </div>
-  </div>
-</section>
+    <!-- ================= ROOMS ================= -->
+    <section class="section section--alt" id="rooms">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Размещение</p>
+          <h2>Номера и сьюты</h2>
+          <p class="lead">
+            Все номера — с балконом или террасой. Цены указаны за ночь с
+            завтраком.
+          </p>
+        </div>
 
-<!-- ================= ROOMS ================= -->
-<section class="section section--alt" id="rooms">
-  <div class="container">
-    <div class="section__head reveal">
-      <p class="eyebrow">Размещение</p>
-      <h2>Номера и сьюты</h2>
-      <p class="lead">Все номера — с балконом или террасой. Цены указаны за ночь с завтраком.</p>
-    </div>
+        <div class="rooms">
+          <article class="room reveal">
+            <div class="room__img room__img--1">
+              <span class="room__badge">Хит</span>
+            </div>
+            <div class="room__body">
+              <h3>Comfort Sea View</h3>
+              <p class="room__meta">28 м² · до 2 гостей · балкон</p>
+              <p>
+                Светлый номер с видом на бухту, king-size кровать, кофемашина и
+                рабочий стол.
+              </p>
+              <div class="room__foot">
+                <div class="price"><b>7 900 ₽</b><span>/ ночь</span></div>
+                <a
+                  href="#booking"
+                  class="btn btn--sm"
+                  data-room="Comfort Sea View"
+                  >Выбрать</a
+                >
+              </div>
+            </div>
+          </article>
 
-    <div class="rooms">
-      <article class="room reveal">
-        <div class="room__img room__img--1"><span class="room__badge">Хит</span></div>
-        <div class="room__body">
-          <h3>Comfort Sea View</h3>
-          <p class="room__meta">28 м² · до 2 гостей · балкон</p>
-          <p>Светлый номер с видом на бухту, king-size кровать, кофемашина и рабочий стол.</p>
-          <div class="room__foot">
-            <div class="price"><b>7 900 ₽</b><span>/ ночь</span></div>
-            <a href="#booking" class="btn btn--sm" data-room="Comfort Sea View">Выбрать</a>
+          <article class="room reveal">
+            <div class="room__img room__img--2"></div>
+            <div class="room__body">
+              <h3>Family Terrace</h3>
+              <p class="room__meta">45 м² · до 4 гостей · терраса</p>
+              <p>
+                Две спальни, зона гостиной и большая терраса с обеденным столом
+                и гамаком.
+              </p>
+              <div class="room__foot">
+                <div class="price"><b>12 400 ₽</b><span>/ ночь</span></div>
+                <a
+                  href="#booking"
+                  class="btn btn--sm"
+                  data-room="Family Terrace"
+                  >Выбрать</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <article class="room reveal">
+            <div class="room__img room__img--3">
+              <span class="room__badge room__badge--gold">Люкс</span>
+            </div>
+            <div class="room__body">
+              <h3>Panorama Suite</h3>
+              <p class="room__meta">70 м² · до 3 гостей · джакузи</p>
+              <p>
+                Угловые панорамные окна, джакузи на террасе, ранний заезд и
+                личный консьерж.
+              </p>
+              <div class="room__foot">
+                <div class="price"><b>21 000 ₽</b><span>/ ночь</span></div>
+                <a
+                  href="#booking"
+                  class="btn btn--sm"
+                  data-room="Panorama Suite"
+                  >Выбрать</a
+                >
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Услуги</p>
+          <h2>Чем заняться в Azure Bay</h2>
+        </div>
+
+        <div class="services">
+          <div class="service reveal">
+            <span>⛵</span>
+            <h3>Морские прогулки</h3>
+            <p>
+              Яхта на закате и выход к дельфиньей банке — по вторникам и
+              пятницам.
+            </p>
+          </div>
+          <div class="service reveal">
+            <span>🤿</span>
+            <h3>Дайв-центр</h3>
+            <p>Пробные погружения с инструктором прямо с нашего пирса.</p>
+          </div>
+          <div class="service reveal">
+            <span>🧘</span>
+            <h3>Йога на террасе</h3>
+            <p>Утренние практики с видом на воду, 7:30. Коврики выдаём.</p>
+          </div>
+          <div class="service reveal">
+            <span>🍷</span>
+            <h3>Винный погреб</h3>
+            <p>Дегустации локальных вин с сомелье каждый четверг.</p>
+          </div>
+          <div class="service reveal">
+            <span>👶</span>
+            <h3>Детский клуб</h3>
+            <p>Аниматоры, мини-бассейн и няня по предварительной заявке.</p>
+          </div>
+          <div class="service reveal">
+            <span>🚐</span>
+            <h3>Трансфер</h3>
+            <p>
+              Встреча в аэропорту и экскурсии по побережью на минивэне отеля.
+            </p>
           </div>
         </div>
-      </article>
+      </div>
+    </section>
 
-      <article class="room reveal">
-        <div class="room__img room__img--2"></div>
-        <div class="room__body">
-          <h3>Family Terrace</h3>
-          <p class="room__meta">45 м² · до 4 гостей · терраса</p>
-          <p>Две спальни, зона гостиной и большая терраса с обеденным столом и гамаком.</p>
-          <div class="room__foot">
-            <div class="price"><b>12 400 ₽</b><span>/ ночь</span></div>
-            <a href="#booking" class="btn btn--sm" data-room="Family Terrace">Выбрать</a>
+    <!-- ================= GALLERY ================= -->
+    <section class="section section--alt" id="gallery">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Галерея</p>
+          <h2>Как у нас</h2>
+        </div>
+        <div class="gallery">
+          <figure class="g g--1 reveal">
+            <figcaption>Бухта на рассвете</figcaption>
+          </figure>
+          <figure class="g g--2 reveal">
+            <figcaption>Бассейн у скал</figcaption>
+          </figure>
+          <figure class="g g--3 reveal">
+            <figcaption>Терраса ресторана</figcaption>
+          </figure>
+          <figure class="g g--4 reveal">
+            <figcaption>Panorama Suite</figcaption>
+          </figure>
+          <figure class="g g--5 reveal">
+            <figcaption>Спа и хаммам</figcaption>
+          </figure>
+          <figure class="g g--6 reveal">
+            <figcaption>Пирс и лодки на закате</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REVIEWS ================= -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Отзывы</p>
+          <h2>9.6 из 10 — оценка гостей</h2>
+        </div>
+
+        <div class="reviews">
+          <blockquote class="review reveal">
+            <div class="stars">★★★★★</div>
+            <p>
+              «Проснулись от шума волн, а не от соседей. Завтрак на террасе —
+              отдельная причина вернуться.»
+            </p>
+            <footer><b>Марина и Илья</b><span>отдых вдвоём, июнь</span></footer>
+          </blockquote>
+          <blockquote class="review reveal">
+            <div class="stars">★★★★★</div>
+            <p>
+              «Ехали с двумя детьми и переживали. Зря: детский клуб, мелкая
+              бухта и няня решили всё.»
+            </p>
+            <footer><b>Семья Ковалёвых</b><span>10 ночей, август</span></footer>
+          </blockquote>
+          <blockquote class="review reveal">
+            <div class="stars">★★★★★</div>
+            <p>
+              «Panorama Suite стоит своих денег. Джакузи на закате — то, за чем
+              сюда и едут.»
+            </p>
+            <footer><b>Артём Д.</b><span>годовщина, сентябрь</span></footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BOOKING ================= -->
+    <section class="section booking" id="booking">
+      <div class="container booking__inner">
+        <div class="booking__text reveal">
+          <p class="eyebrow eyebrow--light">Бронирование</p>
+          <h2>Забронируйте номер напрямую</h2>
+          <p class="lead lead--light">
+            На сайте отеля — лучшая цена, бесплатная отмена за 48 часов и
+            поздний выезд в подарок при бронировании от 5 ночей.
+          </p>
+          <ul class="booking__list">
+            <li>Подтверждение в течение 15 минут</li>
+            <li>Оплата при заселении</li>
+            <li>Без комиссии агрегаторов</li>
+          </ul>
+        </div>
+
+        <form class="form reveal" id="bookingForm" novalidate>
+          <div class="form__row">
+            <label class="field">
+              <span>Имя</span>
+              <input
+                type="text"
+                name="name"
+                placeholder="Как к вам обращаться"
+                required
+              />
+            </label>
+            <label class="field">
+              <span>Телефон</span>
+              <input
+                type="tel"
+                name="phone"
+                placeholder="+7 900 000-00-00"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="form__row">
+            <label class="field">
+              <span>Заезд</span>
+              <input type="date" name="checkin" required />
+            </label>
+            <label class="field">
+              <span>Выезд</span>
+              <input type="date" name="checkout" required />
+            </label>
+          </div>
+
+          <div class="form__row">
+            <label class="field">
+              <span>Номер</span>
+              <select name="room" id="roomSelect">
+                <option>Comfort Sea View</option>
+                <option>Family Terrace</option>
+                <option>Panorama Suite</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Гостей</span>
+              <select name="guests">
+                <option>1</option>
+                <option selected>2</option>
+                <option>3</option>
+                <option>4</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Комментарий</span>
+            <textarea
+              name="comment"
+              rows="3"
+              placeholder="Пожелания: этаж, детская кроватка, трансфер…"
+            ></textarea>
+          </label>
+
+          <button type="submit" class="btn btn--lg btn--full">
+            Отправить заявку
+          </button>
+          <p class="form__note">
+            Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.
+          </p>
+          <p class="form__status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= CONTACTS / FOOTER ================= -->
+    <footer class="footer" id="contacts">
+      <div class="container footer__inner">
+        <div class="footer__col">
+          <a href="#hero" class="logo logo--light">
+            <span class="logo__mark">A</span>
+            <span class="logo__text"
+              >Azure&nbsp;Bay<small>hotel &amp; spa</small></span
+            >
+          </a>
+          <p class="footer__about">
+            Бутик-отель на первой линии моря. Работаем круглый год.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h4>Контакты</h4>
+          <p><a href="tel:+78005553535">+7 800 555-35-35</a></p>
+          <p>
+            <a href="mailto:stay@azurebay.example">stay@azurebay.example</a>
+          </p>
+          <p>Приморская наб., 12, бухта Азур</p>
+        </div>
+
+        <div class="footer__col">
+          <h4>Гостям</h4>
+          <p>Заезд с 14:00 · выезд до 12:00</p>
+          <p>Ресепшн 24/7</p>
+          <p>Завтрак 08:00 – 12:00</p>
+        </div>
+
+        <div class="footer__col">
+          <h4>Мы в сети</h4>
+          <div class="socials">
+            <a href="#" aria-label="Telegram">TG</a>
+            <a href="#" aria-label="VK">VK</a>
+            <a href="#" aria-label="WhatsApp">WA</a>
           </div>
         </div>
-      </article>
-
-      <article class="room reveal">
-        <div class="room__img room__img--3"><span class="room__badge room__badge--gold">Люкс</span></div>
-        <div class="room__body">
-          <h3>Panorama Suite</h3>
-          <p class="room__meta">70 м² · до 3 гостей · джакузи</p>
-          <p>Угловые панорамные окна, джакузи на террасе, ранний заезд и личный консьерж.</p>
-          <div class="room__foot">
-            <div class="price"><b>21 000 ₽</b><span>/ ночь</span></div>
-            <a href="#booking" class="btn btn--sm" data-room="Panorama Suite">Выбрать</a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SERVICES ================= -->
-<section class="section" id="services">
-  <div class="container">
-    <div class="section__head reveal">
-      <p class="eyebrow">Услуги</p>
-      <h2>Чем заняться в Azure Bay</h2>
-    </div>
-
-    <div class="services">
-      <div class="service reveal"><span>⛵</span><h3>Морские прогулки</h3><p>Яхта на закате и выход к дельфиньей банке — по вторникам и пятницам.</p></div>
-      <div class="service reveal"><span>🤿</span><h3>Дайв-центр</h3><p>Пробные погружения с инструктором прямо с нашего пирса.</p></div>
-      <div class="service reveal"><span>🧘</span><h3>Йога на террасе</h3><p>Утренние практики с видом на воду, 7:30. Коврики выдаём.</p></div>
-      <div class="service reveal"><span>🍷</span><h3>Винный погреб</h3><p>Дегустации локальных вин с сомелье каждый четверг.</p></div>
-      <div class="service reveal"><span>👶</span><h3>Детский клуб</h3><p>Аниматоры, мини-бассейн и няня по предварительной заявке.</p></div>
-      <div class="service reveal"><span>🚐</span><h3>Трансфер</h3><p>Встреча в аэропорту и экскурсии по побережью на минивэне отеля.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= GALLERY ================= -->
-<section class="section section--alt" id="gallery">
-  <div class="container">
-    <div class="section__head reveal">
-      <p class="eyebrow">Галерея</p>
-      <h2>Как у нас</h2>
-    </div>
-    <div class="gallery">
-      <figure class="g g--1 reveal"><figcaption>Бухта на рассвете</figcaption></figure>
-      <figure class="g g--2 reveal"><figcaption>Бассейн у скал</figcaption></figure>
-      <figure class="g g--3 reveal"><figcaption>Терраса ресторана</figcaption></figure>
-      <figure class="g g--4 reveal"><figcaption>Panorama Suite</figcaption></figure>
-      <figure class="g g--5 reveal"><figcaption>Спа и хаммам</figcaption></figure>
-      <figure class="g g--6 reveal"><figcaption>Пирс и лодки на закате</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- ================= REVIEWS ================= -->
-<section class="section" id="reviews">
-  <div class="container">
-    <div class="section__head reveal">
-      <p class="eyebrow">Отзывы</p>
-      <h2>9.6 из 10 — оценка гостей</h2>
-    </div>
-
-    <div class="reviews">
-      <blockquote class="review reveal">
-        <div class="stars">★★★★★</div>
-        <p>«Проснулись от шума волн, а не от соседей. Завтрак на террасе — отдельная причина вернуться.»</p>
-        <footer><b>Марина и Илья</b><span>отдых вдвоём, июнь</span></footer>
-      </blockquote>
-      <blockquote class="review reveal">
-        <div class="stars">★★★★★</div>
-        <p>«Ехали с двумя детьми и переживали. Зря: детский клуб, мелкая бухта и няня решили всё.»</p>
-        <footer><b>Семья Ковалёвых</b><span>10 ночей, август</span></footer>
-      </blockquote>
-      <blockquote class="review reveal">
-        <div class="stars">★★★★★</div>
-        <p>«Panorama Suite стоит своих денег. Джакузи на закате — то, за чем сюда и едут.»</p>
-        <footer><b>Артём Д.</b><span>годовщина, сентябрь</span></footer>
-      </blockquote>
-    </div>
-  </div>
-</section>
-
-<!-- ================= BOOKING ================= -->
-<section class="section booking" id="booking">
-  <div class="container booking__inner">
-    <div class="booking__text reveal">
-      <p class="eyebrow eyebrow--light">Бронирование</p>
-      <h2>Забронируйте номер напрямую</h2>
-      <p class="lead lead--light">
-        На сайте отеля — лучшая цена, бесплатная отмена за 48 часов
-        и поздний выезд в подарок при бронировании от 5 ночей.
-      </p>
-      <ul class="booking__list">
-        <li>Подтверждение в течение 15 минут</li>
-        <li>Оплата при заселении</li>
-        <li>Без комиссии агрегаторов</li>
-      </ul>
-    </div>
-
-    <form class="form reveal" id="bookingForm" novalidate>
-      <div class="form__row">
-        <label class="field">
-          <span>Имя</span>
-          <input type="text" name="name" placeholder="Как к вам обращаться" required>
-        </label>
-        <label class="field">
-          <span>Телефон</span>
-          <input type="tel" name="phone" placeholder="+7 900 000-00-00" required>
-        </label>
       </div>
-
-      <div class="form__row">
-        <label class="field">
-          <span>Заезд</span>
-          <input type="date" name="checkin" required>
-        </label>
-        <label class="field">
-          <span>Выезд</span>
-          <input type="date" name="checkout" required>
-        </label>
+      <div class="container footer__bottom">
+        <span>© 2026 Azure Bay Hotel &amp; Spa</span>
+        <span>Демо-сайт. Все данные вымышлены.</span>
       </div>
+    </footer>
 
-      <div class="form__row">
-        <label class="field">
-          <span>Номер</span>
-          <select name="room" id="roomSelect">
-            <option>Comfort Sea View</option>
-            <option>Family Terrace</option>
-            <option>Panorama Suite</option>
-          </select>
-        </label>
-        <label class="field">
-          <span>Гостей</span>
-          <select name="guests">
-            <option>1</option><option selected>2</option><option>3</option><option>4</option>
-          </select>
-        </label>
-      </div>
+    <a href="#booking" class="fab" aria-label="Забронировать">Забронировать</a>
 
-      <label class="field">
-        <span>Комментарий</span>
-        <textarea name="comment" rows="3" placeholder="Пожелания: этаж, детская кроватка, трансфер…"></textarea>
-      </label>
-
-      <button type="submit" class="btn btn--lg btn--full">Отправить заявку</button>
-      <p class="form__note">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.</p>
-      <p class="form__status" id="formStatus" role="status"></p>
-    </form>
-  </div>
-</section>
-
-<!-- ================= CONTACTS / FOOTER ================= -->
-<footer class="footer" id="contacts">
-  <div class="container footer__inner">
-    <div class="footer__col">
-      <a href="#hero" class="logo logo--light">
-        <span class="logo__mark">A</span>
-        <span class="logo__text">Azure&nbsp;Bay<small>hotel &amp; spa</small></span>
-      </a>
-      <p class="footer__about">Бутик-отель на первой линии моря. Работаем круглый год.</p>
-    </div>
-
-    <div class="footer__col">
-      <h4>Контакты</h4>
-      <p><a href="tel:+78005553535">+7 800 555-35-35</a></p>
-      <p><a href="mailto:stay@azurebay.example">stay@azurebay.example</a></p>
-      <p>Приморская наб., 12, бухта Азур</p>
-    </div>
-
-    <div class="footer__col">
-      <h4>Гостям</h4>
-      <p>Заезд с 14:00 · выезд до 12:00</p>
-      <p>Ресепшн 24/7</p>
-      <p>Завтрак 08:00 – 12:00</p>
-    </div>
-
-    <div class="footer__col">
-      <h4>Мы в сети</h4>
-      <div class="socials">
-        <a href="#" aria-label="Telegram">TG</a>
-        <a href="#" aria-label="VK">VK</a>
-        <a href="#" aria-label="WhatsApp">WA</a>
-      </div>
-    </div>
-  </div>
-  <div class="container footer__bottom">
-    <span>© 2026 Azure Bay Hotel &amp; Spa</span>
-    <span>Демо-сайт. Все данные вымышлены.</span>
-  </div>
-</footer>
-
-<a href="#booking" class="fab" aria-label="Забронировать">Забронировать</a>
-
-<script src="js/main.js"></script>
-</body>
+    <script src="js/main.js"></script>
+  </body>
 </html>
